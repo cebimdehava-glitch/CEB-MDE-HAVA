@@ -169,7 +169,33 @@ document.querySelectorAll("[data-prompt]").forEach(b=>b.addEventListener("click"
 /* Türkiye uç sıcaklıkları: OpenWeatherMap şehir ölçümleri */
 async function loadExtremes(){const cities=["İstanbul","Ankara","İzmir","Erzurum","Kars","Antalya","Adana","Konya","Sivas","Malatya","Van","Rize","Bursa","Diyarbakır","Kayseri","Samsun"];const vals=await Promise.allSettled(cities.map(c=>getJSON(weatherUrl("weather",{q:c+",TR"}))));const a=vals.filter(x=>x.status==="fulfilled").map(x=>x.value);if(!a.length){$("extremeStatus").textContent="Ölçüm alınamadı.";return}const cold=a.reduce((x,y)=>x.main.temp<y.main.temp?x:y),hot=a.reduce((x,y)=>x.main.temp>y.main.temp?x:y);$("coldCity").textContent=cold.name;$("coldTemp").textContent=Math.round(cold.main.temp)+"°C";$("hotCity").textContent=hot.name;$("hotTemp").textContent=Math.round(hot.main.temp)+"°C";$("extremeStatus").textContent="OpenWeatherMap üzerinden sorgulanan şehirlerin anlık ölçümleri."}
 /* AFAD açık deprem servisi: anahtar gerektirmeyen resmî servis. */
-async function loadQuakes(){try{const u="https://servisnet.afad.gov.tr/apigateway/deprem/apiv2/event/filter?start=2026-01-01T00:00:00&end="+encodeURIComponent(new Date().toISOString())+"&minmag=1&maxmag=10&minlat=34&maxlat=43&minlon=25&maxlon=46&limit=8";const data=await getJSON(u);const list=Array.isArray(data)?data:(data.eventList||data.data||data.features||[]);$("quakeList").replaceChildren();list.slice(0,7).forEach(q=>{const p=q.properties||q;const row=document.createElement("div");row.className="data-row";const place=p.location||p.title||p.eventLocation||"Türkiye çevresi";const mag=p.magnitude||p.mag||p.m||"--";const dt=p.eventDate||p.date||p.time||"";row.innerHTML="<span>"+String(place)+"</span><b>"+mag+"</b><small>"+String(dt).slice(0,16)+"</small>";$("quakeList").append(row)});if(!list.length)$("quakeList").textContent="Listelenecek deprem kaydı bulunamadı.";$("quakeStatus").textContent="Kaynak: AFAD açık veri servisi."}catch(e){$("quakeStatus").textContent="AFAD verisi şu anda alınamadı. "+e.message}}
+async function loadQuakes(){
+  const box=$("quakeList"), status=$("quakeStatus");
+  box.replaceChildren();
+  const loading=document.createElement("div");loading.className="data-row";loading.textContent="AFAD deprem verileri yükleniyor...";box.append(loading);
+  try{
+    // Tarayıcı AFAD'a doğrudan bağlanmaz; aynı alan adındaki Vercel proxy'sini kullanır.
+    const data=await getJSON("/api/earthquakes");
+    const list=Array.isArray(data)?data:(data.events||data.eventList||[]);
+    box.replaceChildren();
+    if(!list.length){const empty=document.createElement("div");empty.className="data-row";empty.textContent="AFAD son deprem listesinde gösterilecek kayıt bulunamadı.";box.append(empty);}
+    list.slice(0,8).forEach(q=>{
+      const row=document.createElement("div");row.className="data-row";
+      const place=q.location||q.title||q.eventLocation||q.province||"Türkiye çevresi";
+      const mag=q.magnitude??q.mag??"--";
+      const depth=q.depth!=null?String(q.depth)+" km":"Derinlik --";
+      const date=q.date||q.eventDate||q.time||"";
+      const left=document.createElement("span");left.textContent=String(place);
+      const right=document.createElement("b");right.textContent="M "+mag;
+      const meta=document.createElement("small");meta.textContent=(date?String(date).replace("T"," ").slice(0,16)+" · ":"")+depth;
+      row.append(left,right,meta);box.append(row);
+    });
+    status.textContent="Kaynak: AFAD resmî deprem servisi · Son kayıtlar, en yeniden eskiye.";
+  }catch(e){
+    box.replaceChildren();const err=document.createElement("div");err.className="data-row";err.textContent="Deprem verisi şu anda alınamıyor.";box.append(err);
+    status.textContent="Bağlantı hatası: "+e.message+" · Vercel'de api/earthquakes.js dosyasının bulunduğunu kontrol et.";
+  }
+}
 /* Baraj verileri: dolulukorani.com açık API */
 function slug(s){return s.trim().toLocaleLowerCase("tr-TR").replace(/ı/g,"i").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ç/g,"c").replace(/ğ/g,"g").replace(/ö/g,"o").replace(/ş/g,"s").replace(/ü/g,"u").replace(/\s+/g,"-")}
 async function loadDams(city){$("damResults").textContent="Veri alınıyor...";try{const d=await getJSON("https://www.dolulukorani.com/api/v1/provinces/"+encodeURIComponent(slug(city)));const root=d.data||d,province=root.province||root;const dams=root.dams||root.barajlar||province.dams||[];const rate=province.fill_rate??province.fillRate??province.doluluk_orani;$("damResults").replaceChildren();const summary=document.createElement("div");summary.className="data-row";summary.innerHTML="<span>"+(province.name||city)+" il geneli</span><b>"+(rate==null?"Veri yok":Number(rate).toFixed(1)+"%")+"</b>";$("damResults").append(summary);dams.slice(0,8).forEach(x=>{const row=document.createElement("div");row.className="data-row";row.innerHTML="<span>"+(x.name||x.dam_name||"Baraj")+"</span><b>"+(x.fill_rate??x.fillRate??x.doluluk_orani??"Veri yok")+"%</b>";$("damResults").append(row)});$("damStatus").textContent="Kaynak: dolulukorani.com · Son yayınlanan veri."}catch(e){$("damResults").textContent="Bu şehir için veri alınamadı.";$("damStatus").textContent=e.message}}
