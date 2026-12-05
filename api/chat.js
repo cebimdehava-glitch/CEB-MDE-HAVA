@@ -8,11 +8,11 @@ module.exports = async (req, res) => {
     });
   }
 
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = process.env.GROQ_API_KEY;
 
   if (!apiKey) {
     return res.status(500).json({
-      error: "GEMINI_API_KEY Vercel ortam değişkenlerinde tanımlı değil."
+      error: "GROQ_API_KEY Vercel ortam değişkenlerinde tanımlı değil."
     });
   }
 
@@ -31,7 +31,8 @@ module.exports = async (req, res) => {
     const weatherContext = context
       ? JSON.stringify(context).slice(0, 6000)
       : "Henüz hava durumu verisi yok.";
-      const prompt = `
+
+    const prompt = `
 Sen Ayaz'sın. Cebimde Hava internet sitesinin
 Türkçe konuşan hava durumu asistanısın.
 
@@ -50,77 +51,78 @@ Kullanıcının sorusu:
 ${message.trim()}
 `;
 
-    
-let response;
+    let response;
 
-for (let attempt = 0; attempt < 3; attempt++) {
-  response = await fetch(
-    "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-goog-api-key": apiKey
-      },
-      body: JSON.stringify({
-        contents: [
-          {
-            role: "user",
-            parts: [{ text: prompt }]
-          }
-        ],
-        generationConfig: {
-          temperature: 0.7,
-          maxOutputTokens: 700
+    for (let attempt = 0; attempt < 3; attempt++) {
+      response = await fetch(
+        "https://api.groq.com/openai/v1/chat/completions",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${apiKey}`
+          },
+          body: JSON.stringify({
+            model: "llama-3.3-70b-versatile",
+            messages: [
+              {
+                role: "system",
+                content: "Sen Ayaz'sın. Daima Türkçe cevap ver."
+              },
+              {
+                role: "user",
+                content: prompt
+              }
+            ],
+            temperature: 0.7,
+            max_completion_tokens: 700
+          })
         }
-      })
+      );
+
+      if (
+        response.status !== 429 &&
+        response.status < 500
+      ) {
+        break;
+      }
+
+      if (attempt < 2) {
+        await new Promise(resolve =>
+          setTimeout(resolve, 1500 * (attempt + 1))
+        );
+      }
     }
-  );
 
-  if (response.status !== 503 && response.status !== 429) {
-    break;
-  }
+    const raw = await response.text();
 
-  if (attempt < 2) {
-    await new Promise(resolve =>
-      setTimeout(resolve, 2000 * (attempt + 1))
-    );
-  }
-}
+    let data;
 
+    try {
+      data = JSON.parse(raw);
+    } catch (error) {
+      console.error("Groq geçersiz yanıt:", raw.slice(0, 500));
 
-const raw = await response.text();
+      return res.status(502).json({
+        error: "Yapay zekâ sunucusundan geçersiz yanıt geldi."
+      });
+    }
 
-let data;
-
-try {
-  data = JSON.parse(raw);
-
-} catch (error) {
-  console.error("Gemini geçersiz yanıt:", raw.slice(0, 500));
-
-  return res.status(502).json({
-    error: "Yapay zekâ sunucusundan geçersiz yanıt geldi."
-  });
-}
     if (!response.ok) {
-      console.error("Gemini API hatası:", response.status, data);
+      console.error("Groq API hatası:", response.status, data);
 
       return res.status(502).json({
         error:
           data.error?.message ||
-          "Gemini bağlantısı başarısız. API anahtarını ve kullanım limitini kontrol et."
+          "Groq bağlantısı başarısız. API anahtarını ve kullanım limitini kontrol et."
       });
     }
 
-    const reply = data.candidates?.[0]?.content?.parts
-      ?.map(part => part.text || "")
-      .join("")
-      .trim();
+    const reply = data.choices?.[0]?.message?.content?.trim();
 
     if (!reply) {
       return res.status(502).json({
-        error: "Gemini boş cevap verdi. Lütfen tekrar dene."
+        error: "Ayaz boş cevap verdi. Lütfen tekrar dene."
       });
     }
 
