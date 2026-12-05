@@ -207,6 +207,55 @@ footer{text-align:center;color:var(--muted);padding:25px 10px;font-size:12px}
 @media(max-width:600px){#barajlar .baraj-search{flex-direction:column}#barajlar .baraj-summary{grid-template-columns:1fr;gap:10px}#barajlar .baraj-list{grid-template-columns:1fr}}
 
 </style>
+
+<style id="cebimde-yeni-tasarim">
+:root{--bg:#041126;--bg2:#071b38;--panel:rgba(8,34,68,.78);--panel2:rgba(12,53,99,.62);--line:rgba(92,190,255,.30);--text:#f4f9ff;--muted:#a7c1df;--blue:#168cff;--cyan:#38d7ff;--glow:0 18px 55px rgba(0,123,255,.13);--radius:26px}
+html{scroll-padding-top:22px}
+body{background:radial-gradient(ellipse at 84% 4%,rgba(0,153,255,.22),transparent 33%),radial-gradient(ellipse at 3% 45%,rgba(30,194,255,.11),transparent 30%),linear-gradient(145deg,#020a18 0%,#061a36 52%,#031126 100%);background-attachment:fixed}
+body:before,body:after{opacity:.32;animation:ambient-drift 16s ease-in-out infinite alternate}
+body:after{animation-delay:-8s}
+@keyframes ambient-drift{from{transform:translate3d(-2%,0,0) rotate(-25deg)}to{transform:translate3d(2%,12px,0) rotate(-25deg)}}
+.app-shell{max-width:1660px;padding:24px;gap:24px;grid-template-columns:248px minmax(0,1fr)}
+.sidebar{top:20px;height:calc(100vh - 40px);border-radius:28px;padding:23px 16px;background:linear-gradient(160deg,rgba(9,43,83,.94),rgba(3,17,39,.94));border-color:rgba(91,190,255,.32);box-shadow:0 18px 60px #00112688,inset 0 1px #ffffff12;backdrop-filter:blur(22px)}
+.brand{font-size:25px;padding-bottom:28px}.brand-mark{border-radius:16px;background:linear-gradient(145deg,#138cff66,#19d9ff20);box-shadow:0 0 28px #078cff66}
+.nav{gap:7px}.nav a{padding:13px 14px;border-radius:16px;transition:background .25s,border-color .25s,transform .25s}.nav a:hover{transform:translateX(3px)}.nav a.active{background:linear-gradient(100deg,#087cf0bb,#0750a766);box-shadow:0 0 24px #078cff36}
+.content{min-width:0}.topbar{margin-bottom:16px}.search input{background:rgba(12,48,88,.72);border-color:#3a9ce877}.btn{background:linear-gradient(135deg,#168cff,#0753ae);box-shadow:0 7px 20px #006fe533}.btn.secondary{background:linear-gradient(145deg,#103b6b,#092448)}
+.chips{gap:9px;margin-bottom:16px}.chip{padding:9px 15px;background:rgba(8,42,79,.78);transition:.2s}.chip:hover,.chip.active{box-shadow:0 0 18px #078cff55}
+.quick-access{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:11px;margin:0 0 18px}
+.quick-tile{min-width:0;display:flex;align-items:center;gap:11px;padding:14px 12px;border:1px solid rgba(83,178,255,.30);border-radius:19px;background:linear-gradient(145deg,rgba(15,57,103,.86),rgba(5,26,55,.9));box-shadow:0 9px 25px #00152d55,inset 0 1px #ffffff12;transition:transform .24s,border-color .24s,box-shadow .24s}
+.quick-tile:hover{transform:translateY(-4px);border-color:#46caff;box-shadow:0 12px 30px #0078df33}
+.quick-icon{width:38px;height:38px;flex:0 0 38px;border-radius:13px;display:grid;place-items:center;font-size:23px;background:#168cff24;color:#6de3ff}
+.quick-tile strong,.quick-tile small{display:block;overflow-wrap:anywhere}.quick-tile strong{font-size:12px;line-height:1.35}.quick-tile small{font-size:10px;color:var(--muted);margin-top:4px}
+.quake-tile .quick-icon{color:#ff8e9a;background:#ff42501b}.traffic-tile .quick-icon{color:#ffd27a;background:#ffb52b1b}.dam-tile .quick-icon{color:#55e5ff}.records-tile .quick-icon{color:#ffad7e}.ai-tile .quick-icon{color:#c5a4ff;background:#9d6aff20}
+.dashboard{gap:18px}.card{border-radius:26px;padding:23px;background:linear-gradient(145deg,rgba(10,45,86,.88),rgba(4,22,48,.92));border-color:rgba(84,178,255,.28);box-shadow:0 16px 45px rgba(0,10,28,.25),inset 0 1px 0 #ffffff12;transition:border-color .25s,transform .25s}.card:hover{border-color:rgba(76,190,255,.48)}.card h2{font-size:18px}
+.hero{min-height:320px;padding:27px;background:radial-gradient(circle at 82% 22%,rgba(36,169,255,.38),transparent 27%),linear-gradient(115deg,rgba(4,40,83,.97),rgba(6,78,137,.78)),linear-gradient(145deg,#0b315e,#061b38);border-color:rgba(88,195,255,.46);box-shadow:0 18px 50px #00152e66,inset 0 1px #ffffff18,0 0 35px #078cff17}
+.hero:before{content:"";position:absolute;width:270px;height:270px;right:-80px;top:-95px;border-radius:50%;border:1px solid #8cddff22;box-shadow:0 0 0 24px #8cddff08,0 0 0 52px #8cddff06;pointer-events:none}
+.hero:after{opacity:.5;background:linear-gradient(125deg,transparent 40%,#39baff16 50%,transparent 72%);animation:hero-shine 9s ease-in-out infinite}
+@keyframes hero-shine{0%,100%{transform:translateX(-15%)}50%{transform:translateX(15%)}}
+.city{font-size:30px}.temp{letter-spacing:-5px;text-shadow:0 8px 35px #62caff33}.hero-icon{filter:drop-shadow(0 0 20px #49caff88)}.hero-metrics{background:rgba(4,34,70,.64);backdrop-filter:blur(12px);border-color:#7bd4ff55}
+.metric,.hour,.record,.post{background:linear-gradient(145deg,rgba(13,54,98,.85),rgba(6,31,62,.88));border-color:#4aa9e633}.hour{transition:transform .2s,border-color .2s}.hour:hover{transform:translateY(-3px);border-color:#3ccaff}
+.chat-card{background:linear-gradient(155deg,rgba(10,48,91,.94),rgba(4,20,45,.96))}.ai-avatar{background:radial-gradient(circle,#1b8fe0,#061b3b 70%);box-shadow:0 0 42px #078cff55}
+.radar{border:1px solid #48b9ff44}#barajlar,#cebimde-trafik{border-radius:26px}#cebimde-trafik{background:linear-gradient(145deg,rgba(10,45,86,.9),rgba(4,22,48,.94));border-color:rgba(84,178,255,.28);box-shadow:0 16px 45px rgba(0,10,28,.25)}#cebimde-trafik-haritasi{border:1px solid #4aa9e644}
+.earthquake-preview{margin-top:18px;scroll-margin-top:20px}.earthquake-heading{display:flex;justify-content:space-between;align-items:center;gap:15px}.earthquake-heading h2{font-size:23px;margin:8px 0}.earthquake-heading p{max-width:650px;line-height:1.6}.earthquake-symbol{width:58px;height:58px;flex:0 0 58px;display:grid;place-items:center;border-radius:19px;font-size:34px;color:#ff9aa4;background:linear-gradient(145deg,#ff465033,#ff46500b);border:1px solid #ff687766;box-shadow:0 0 28px #ff435022}.earthquake-coming{display:grid;gap:7px;margin-top:14px;padding:17px 18px;border-radius:17px;background:linear-gradient(110deg,#0b3766,#092344);border:1px solid #4bb5ef33;line-height:1.55}.earthquake-coming span{font-size:12px;color:var(--muted)}
+footer{padding:30px 10px}a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #6de3ff;outline-offset:3px}
+@media(max-width:1250px){.quick-access{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1100px){.app-shell{grid-template-columns:205px minmax(0,1fr)}}
+@media(max-width:760px){
+.app-shell{display:block;padding:11px}.sidebar{position:relative;top:auto;height:auto;min-height:0;padding:12px;margin-bottom:12px;border-radius:22px}.brand{padding:2px 5px 12px;font-size:21px}.brand-mark{width:38px;height:38px}
+.nav{display:flex;overflow-x:auto;gap:7px;padding:2px 1px 5px;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a{white-space:nowrap;flex:0 0 auto;padding:10px 12px;font-size:12px}.nav a:hover{transform:none}
+.topbar{gap:8px;flex-wrap:wrap}.mobile-brand{display:none}.search{width:100%;flex:1 1 100%}.search input{min-width:0}.notify{display:none}
+.chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:5px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{white-space:nowrap;flex:0 0 auto}
+.quick-access{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:13px}.quick-tile{display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:11px;border-radius:17px;min-height:105px}.quick-icon{width:34px;height:34px;flex-basis:34px;font-size:20px}.quick-tile strong{font-size:11px}.quick-tile small{font-size:9px}
+.dashboard{grid-template-columns:minmax(0,1fr);gap:13px}.main-column,.side-column{gap:13px}.side-column{grid-template-columns:1fr}.chat-card{grid-row:auto}.hero{padding:20px;min-height:0}.hero-layout{grid-template-columns:1fr;gap:14px}.hero-metrics{grid-template-columns:repeat(2,minmax(0,1fr));min-width:0}.card{padding:17px;border-radius:21px}.earthquake-heading h2{font-size:20px}#barajlar{padding:17px}#cebimde-trafik{padding:17px}
+}
+@media(max-width:480px){
+.app-shell{padding:9px}.sidebar{padding:10px;border-radius:19px}.brand{font-size:19px}.nav a{padding:9px 11px;font-size:11px}.search input{padding:12px 13px}.search .btn{padding:10px 12px}
+.quick-access{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.quick-tile{min-height:100px;padding:9px}.quick-icon{width:31px;height:31px;flex-basis:31px;border-radius:11px}.quick-tile strong{font-size:10px}.quick-tile small{font-size:9px}
+.hero{padding:17px}.city{font-size:24px}.weather-main{gap:12px}.hero-icon{font-size:49px}.temp{font-size:64px}.hero-metrics{gap:9px;padding:13px}.hero-metrics p{font-size:11px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.records{gap:8px}.record{padding:13px}.record strong{font-size:21px}.forecast-row{grid-template-columns:1.2fr 28px 1fr 38px;font-size:12px}.chat-messages{height:210px}#cebimde-trafik-haritasi{height:300px}#barajlar .baraj-list{grid-template-columns:1fr}.earthquake-symbol{width:48px;height:48px;flex-basis:48px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+
 </head>
 <body>
 <div class="app-shell">
@@ -217,6 +266,7 @@ footer{text-align:center;color:var(--muted);padding:25px 10px;font-size:12px}
       <a href="#tahmin"><span class="nav-icon">◷</span>Tahmin</a>
       <a href="#radar"><span class="nav-icon">▧</span>Haritalar</a>
       <a href="#trafik"><span class="nav-icon">⌁</span>Trafik</a>
+      <a href="#deprem-merkezi"><span class="nav-icon">ϟ</span>Deprem Merkezi</a>
       <a href="#barajlar"><span class="nav-icon">▤</span>Baraj Doluluk</a>
       <a href="#rekorlar"><span class="nav-icon">♨</span>Türkiye Rekorları</a>
       <a href="#ayaz"><span class="nav-icon">✧</span>Ayaz AI</a>
@@ -248,6 +298,15 @@ footer{text-align:center;color:var(--muted);padding:25px 10px;font-size:12px}
 
 
 
+
+    <section class="quick-access" aria-label="Hızlı erişim">
+      <a class="quick-tile radar-tile" href="#radar"><span class="quick-icon">◉</span><span><strong>Canlı Radar</strong><small>Yağış takibi</small></span></a>
+      <a class="quick-tile quake-tile" href="#deprem-merkezi"><span class="quick-icon">ϟ</span><span><strong>Deprem Merkezi</strong><small>Deprem bilgileri</small></span></a>
+      <a class="quick-tile traffic-tile" href="#trafik"><span class="quick-icon">⌁</span><span><strong>Trafik Haritası</strong><small>Yol yoğunluğu</small></span></a>
+      <a class="quick-tile dam-tile" href="#barajlar"><span class="quick-icon">◈</span><span><strong>Barajlar</strong><small>Doluluk oranları</small></span></a>
+      <a class="quick-tile records-tile" href="#rekorlar"><span class="quick-icon">♨</span><span><strong>Türkiye Rekorları</strong><small>En sıcak ve en soğuk</small></span></a>
+      <a class="quick-tile ai-tile" href="#ayaz"><span class="quick-icon">✧</span><span><strong>Ayaz AI</strong><small>Hava asistanın</small></span></a>
+    </section>
 
     <div class="dashboard" id="anasayfa">
       <div class="main-column">
@@ -390,6 +449,20 @@ footer{text-align:center;color:var(--muted);padding:25px 10px;font-size:12px}
         <div class="trafik-anahtar"><span>🟢 Akıcı</span><span>🟡 Yoğunlaşıyor</span><span>🔴 Yoğun</span></div>
         <div id="cebimde-trafik-haritasi"></div>
         <p class="trafik-not">Trafik verileri TomTom tarafından sağlanır.</p>
+      </div>
+    </section>
+    <section class="card earthquake-preview" id="deprem-merkezi">
+      <div class="section-kicker">TÜRKİYE VE ÇEVRESİ</div>
+      <div class="earthquake-heading">
+        <div>
+          <h2>Deprem Merkezi</h2>
+          <p class="muted">Son depremleri, konumları ve büyüklükleri tek ekranda takip edebileceğin bölüm.</p>
+        </div>
+        <span class="earthquake-symbol">ϟ</span>
+      </div>
+      <div class="earthquake-coming">
+        <strong>Deprem takip ekranı için veri bağlantısı gerekiyor.</strong>
+        <span>Bu tasarım alanı hazır. Canlı harita ve son deprem listesi, doğrulanmış AFAD veya Kandilli veri kaynağı bağlandığında gösterilecek.</span>
       </div>
     </section>
     <footer>Cebimde Hava · Gökyüzünü takip et, gününü planla.</footer>
@@ -888,6 +961,7 @@ ayazForm.addEventListener("submit", async function (event) {
   sendButton.textContent = "Yanıtlıyor...";
 
   try {
+    // Ayaz AI anahtarı tarayıcıya yazılmaz; mevcut Vercel /api/chat fonksiyonu kullanılır.
     const response = await fetch("/api/chat", {
       method: "POST",
       headers: {
@@ -1051,120 +1125,6 @@ document.getElementById("stopSpeakBtn").addEventListener("click", function () {
   }, 300);
 })();
 </script>
-<style>
-  #cebimde-trafik {
-    max-width: 1100px;
-    margin: 35px auto;
-    padding: 20px;
-    font-family: Arial, sans-serif;
-    color: inherit;
-  }
-
-  #cebimde-trafik .trafik-baslik h2 {
-    margin-bottom: 8px;
-  }
-
-  #cebimde-trafik .trafik-baslik p,
-  #cebimde-trafik .trafik-not {
-    opacity: 0.8;
-  }
-
-  #cebimde-trafik .trafik-anahtar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
-    margin: 18px 0;
-    font-size: 14px;
-  }
-
-  #cebimde-trafik-haritasi {
-    width: 100%;
-    height: 430px;
-    border-radius: 14px;
-    overflow: hidden;
-    background: #e5e7eb;
-    z-index: 0;
-  }
-
-  #cebimde-trafik .trafik-not {
-    font-size: 12px;
-    margin-top: 10px;
-  }
-
-  @media (max-width: 600px) {
-    #cebimde-trafik {
-      padding: 12px;
-    }
-
-    #cebimde-trafik-haritasi {
-      height: 340px;
-    }
-  }
-</style>
-
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
-<script>
-(function () {
-  const mapElement = document.getElementById(
-    "cebimde-trafik-haritasi"
-  );
-
-  if (!mapElement || mapElement.dataset.initialized) return;
-  mapElement.dataset.initialized = "true";
-
-  // Kendi TomTom API anahtarını buraya gir.
-  const TOMTOM_API_KEY = "hwO8lLQSzwFEgnTlM8DztSGXXDPj3UnJ";
-
-  if (typeof L === "undefined") {
-    mapElement.textContent = "Harita kütüphanesi yüklenemedi.";
-    return;
-  }
-
-  if (TOMTOM_API_KEY === "hwO8lLQSzwFEgnTlM8DztSGXXDPj3UnJ") {
-    mapElement.textContent =
-      "Trafik haritasını etkinleştirmek için TomTom API anahtarını ekleyin.";
-    return;
-  }
-
-  const map = L.map(mapElement).setView(
-    [41.0082, 28.9784],
-    11
-  );
-
-  L.tileLayer(
-    "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-    {
-      maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-    }
-  ).addTo(map);
-
-  const trafikKatmani = L.tileLayer(
-    "https://api.tomtom.com/traffic/map/4/tile/flow/relative0/{z}/{x}/{y}.png?key=" +
-      encodeURIComponent(TOMTOM_API_KEY),
-    {
-      tileSize: 256,
-      maxZoom: 22,
-      opacity: 0.85,
-      attribution: '&copy; TomTom Traffic'
-    }
-  ).addTo(map);
-
-  // Haritayı belirli aralıklarla yenile.
-  window.setInterval(function () {
-    trafikKatmani.redraw();
-  }, 60000);
-
-  // Harita boyutunu gerektiğinde yeniden hesapla.
-  window.setTimeout(function () {
-    map.invalidateSize();
-  }, 300);
-})();
-</script>
-
-
-
 <script>
 /* Baraj dolulukları: il bazında canlı veri */
 (function(){
